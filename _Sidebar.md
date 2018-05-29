@@ -14,3 +14,9 @@
 ## Clustering
 
 [[K-Means]]
+
+[[Bayes]]
+
+[[Lloyd's Algorithm]]
+
+[[Self-organizing map (SOM)]]
