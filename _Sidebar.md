@@ -1,8 +1,6 @@
 # Overview
 [[Home]]
 
-[[About]]
-
 # Projets
 
 ## Path-finders
