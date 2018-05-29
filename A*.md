@@ -175,3 +175,25 @@ public static ArrayList<Cell> stepAStar(WayPointMap board) {
 	}
 }
 ```
+### HEIGHT MAP CONTROLLER
+Por último, se ha ampliado el `WayMapController`, que redefine el A* para la última de las ampliaciones. Contiene la misma función iterativa invocada por la vista (que resuelve la ruta para cada tramo) y una nueva instrucción dentro del A*: 
+
+`if(!validSlope(current, evaluating, slope)) continue;` 
+
+que descarta la casilla candidata si la diferencia de altura entre ambas es mayor que la máxima permitida. Para resolver ese caso se implementa la función:
+```java
+private static boolean validSlope(Cell current, Cell ady, int slope) {
+	int currentSlope= Math.abs(((CellHeight) current).getHeight()-((CellHeight) ady).getHeight());	
+	if(currentSlope<=slope) return true;
+	return false;
+}
+```
+Contenida en la clase `HeightMapController`, e invocada cada vez que se evalúa una casilla, resuelve la nueva variable de esta ampliación.
+
+# CONCLUSIÓN
+
+Aunque existen muchas clases, la mayor parte del procesamiento lógico se lleva a cabo en el paquete _controllers_, que a su vez adaptan el algoritmo A* del _SimpleMapController_ para los casos específicos de cada ampliación.
+
+El paquete _business_ contiene todas las representaciones de datos, bastante simples, pero con funciones críticas para una implementación sencilla del algoritmo.
+
+El paquete _view_ contiene las 3 vistas asociadas a las ampliaciones de la práctica (básica, con puntos de ruta y con diferentes alturas). Contienen gran cantidad de código relativo al procesamiento de una interfaz intuitiva que represente los problemas a solucionar.
